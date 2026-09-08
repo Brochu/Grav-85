@@ -1,4 +1,4 @@
-#include <cassert>
+﻿#include <cassert>
 #include <cstdio>
 #include <cstring>
 
@@ -384,6 +384,7 @@ void grav_init(engine_state *eng_state) {
 
     // More logic here to make sure we can get the previous game_state in the case of hot reloading
     g_s = (game_state*)g_eng.mem_arena_alloc(g_mem, grav_state_size(), alignof(game_state)).p;
+    *g_s = {};
 
     // Register key bindings
     auto bind = [&](key_code k, game_action a) {

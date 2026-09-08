@@ -178,7 +178,7 @@ int main(int argc, char **argv) {
                     e.old_height = window_height;
                     e.new_width = new_width;
                     e.new_height = new_height;
-                    bus_fire_event((&g_eng), g_state.bus, event_type::RENDER_RESOLUTION_CHANGED, e);
+                    bus_fire_event(&g_eng, g_state.bus, event_type::RENDER_RESOLUTION_CHANGED, e);
                 }
             }
         }

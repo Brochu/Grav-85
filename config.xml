@@ -1,11 +1,13 @@
-<Project DefaultTargets="qg" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+﻿<Project DefaultTargets="qg" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <PropertyGroup>
         <libs_dir>libs</libs_dir>
         <build_dir>build</build_dir>
         <bin_dir>bin</bin_dir>
 
-        <includes>-Igrav\ -Iengine\ -Ishared\ -Ilibs\SDL3-3.4.0\</includes>
-        <c_flags>-nologo -c -std:c++17 -EHsc -Zi -MD -Fo$(build_dir)\ $(includes) -TP</c_flags>
+        <!-- The game never sees -Iengine\: engine layouts stay opaque by include path. -->
+        <game_includes>-Igrav\ -Ishared\ -Ilibs\SDL3-3.4.0\</game_includes>
+        <engine_includes>-Iengine\ -Ishared\ -Ilibs\SDL3-3.4.0\</engine_includes>
+        <c_flags>-nologo -c -std:c++17 -EHsc -Zi -MD -Fo$(build_dir)\ -TP</c_flags>
         <lib_flags>-nologo</lib_flags>
         <link_flags>-NOLOGO -DEBUG -LIBPATH:$(libs_dir)\SDL3-3.4.0\</link_flags>
     </PropertyGroup>
@@ -30,7 +32,7 @@
     -->
 
     <Target Name="gr">
-        <Exec Command="cl $(c_flags) grav\~grav.cpp" />
+        <Exec Command="cl $(c_flags) $(game_includes) grav\~grav.cpp" />
         <Exec Command="link.exe $(link_flags) -DLL $(build_dir)\~grav.obj SDL3.lib -out:$(bin_dir)\gr.dll" />
 
         <Move SourceFiles="vc140.pdb" DestinationFolder="$(bin_dir)" />
@@ -52,7 +54,7 @@
     -->
     <Target Name="qg">
         <Exec Command="rc -nologo -v -Fo $(build_dir)\resources.res engine\resources.rc" />
-        <Exec Command="cl $(c_flags) engine\~qg.cpp" />
+        <Exec Command="cl $(c_flags) $(engine_includes) engine\~qg.cpp" />
         <Exec Command="link.exe $(link_flags) $(build_dir)\~qg.obj $(build_dir)\resources.res SDL3.lib -out:$(bin_dir)\qg.exe" />
 
         <Move SourceFiles="vc140.pdb" DestinationFolder="$(bin_dir)" />
