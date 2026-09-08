@@ -101,11 +101,6 @@ bool bus_unsubscribe(event_bus* bus, handler_id id);
 // Can be called from event handlers - new events will be processed in the same frame
 bool bus_fire(event_bus* bus, event_type type, const void* data, u32 data_size);
 
-// Macro helper for type-safe event firing
-// Usage: bus_fire_event(&bus, event_type::PLAYER_DAMAGED, my_event_struct)
-#define bus_fire_event(api, bus, type, event_data) \
-    (api)->bus_fire((bus), (type), &(event_data), sizeof(event_data))
-
 // Process all queued events and dispatch to handlers
 // Call this at the end of each frame
 // Handles recursive events - events fired during processing will be handled in the same frame

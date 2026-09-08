@@ -173,6 +173,11 @@ static inline T *mem_arena_at(engine_api *api, mem_arena *arena, arena_off offse
     return reinterpret_cast<T *>(api->mem_arena_at(arena, offset));
 }
 
+// Macro helper for type-safe event firing
+// Usage: bus_fire_event(&bus, event_type::PLAYER_DAMAGED, my_event_struct)
+#define bus_fire_event(api, bus, type, event_data) \
+    (api)->bus_fire((bus), (type), &(event_data), sizeof(event_data))
+
 struct engine_state {
     event_bus *bus;
     input_state *input;
